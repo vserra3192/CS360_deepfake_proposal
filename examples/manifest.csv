@@ -1,0 +1,5 @@
+sample_id,video_id,source_group,path,label,split,method
+val_real_000,val_real,source_component_val,../data/frames/val_real_000.png,0,validation,original
+val_fake_000,val_fake,source_component_val,../data/frames/val_fake_000.png,1,validation,Deepfakes
+test_real_000,test_real,source_component_test,../data/frames/test_real_000.png,0,test,original
+test_fake_000,test_fake,source_component_test,../data/frames/test_fake_000.png,1,test,Deepfakes

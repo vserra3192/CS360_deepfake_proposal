@@ -1,0 +1,26 @@
+{
+  "purpose": "research",
+  "seed": 360,
+  "bootstrap_iterations": 1000,
+  "conditions": ["baseline", "jpeg_95", "jpeg_75", "jpeg_50", "jpeg_25", "resize_75", "resize_50", "resize_25"],
+  "detectors": [
+    {
+      "name": "xception",
+      "adapter": "project_detectors.xception:Detector",
+      "kwargs": {"checkpoint": "weights/xception.pth", "device": "cpu"},
+      "checkpoint_sha256": "",
+      "training_data": "",
+      "preprocessing": "",
+      "overlap_audit": ""
+    },
+    {
+      "name": "efficientnet-b4",
+      "adapter": "project_detectors.efficientnet:Detector",
+      "kwargs": {"checkpoint": "weights/efficientnet-b4.pth", "device": "cpu"},
+      "checkpoint_sha256": "",
+      "training_data": "",
+      "preprocessing": "",
+      "overlap_audit": ""
+    }
+  ]
+}

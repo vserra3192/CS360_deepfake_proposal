@@ -1,0 +1,47 @@
+# Data and manifests
+
+Request [FaceForensics++](https://github.com/ondyari/FaceForensics) through the
+official access process and use its provided download instructions after approval.
+[Celeb-DF v2](https://github.com/yuezunli/celeb-deepfakeforensics) is the proposed
+backup or external evaluation dataset. Access requests are not submitted by this
+repository. Keep licensed media and weights out of Git.
+
+The project consumes explicit CSV manifests instead of guessing labels from
+filenames. See `examples/manifest.csv`; its paths are illustrative, not real data.
+
+| Column | Meaning |
+| --- | --- |
+| `sample_id` | Unique row/frame identity (for extraction, one unique ID per video) |
+| `video_id` | Globally unique video identity, shared by all its frames |
+| `source_group` | Connected component of related original/manipulated videos |
+| `path` | Image/video path, absolute or relative to this CSV |
+| `label` | 0 real; 1 fake |
+| `split` | validation or test |
+| `method` | original or the manipulation method |
+
+Include dataset prefixes in identities if combining datasets. When a manipulation
+uses two source videos, both sources and all connected derivatives belong to the
+same source group. Do not merely use the fake's filename as a group. Consult the
+dataset metadata to build connected components before splitting. The validator
+rejects split leakage in declared groups, duplicate sample IDs/paths and
+inconsistent video labels. It cannot infer undeclared relationships or detect
+every identity-level overlap: those require an explicit audit.
+
+Keep a selection log: dataset release, download/compression variant, source
+relationships, exclusions, seed, identities and manipulation counts. Prefer the
+least compressed available input and record its existing compression. Never call
+an already compressed input an uncompressed original. Select test videos without
+looking at detector scores; balance 100 real and 100 fake test videos across two
+methods where feasible. Validation is additional and must also have both classes.
+Exclude known training-overlap components before finalizing manifests.
+
+FFmpeg is a separate system dependency (`brew install ffmpeg` on macOS). Extraction
+samples ten evenly spaced bin-center timestamps over each video's duration and
+writes PNG images. Very short videos may produce repeated decoded frames; inspect
+the pilot for duplicates and record exclusions. Failed extraction of any requested
+frame excludes that video's entire frame set and causes a nonzero exit. Review
+`extraction_failures.csv`; the command never silently turns failed videos into a
+smaller nominal study. Do not rerun into the same output directory.
+
+Extraction currently produces full frames. Face crop/alignment must be chosen to
+match the real detector and documented before research runs (see models.md).

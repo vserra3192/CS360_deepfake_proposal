@@ -1,0 +1,7 @@
+{
+  "purpose": "synthetic-smoke-test",
+  "seed": 360,
+  "bootstrap_iterations": 200,
+  "conditions": ["baseline", "jpeg_95", "jpeg_75", "jpeg_50", "jpeg_25", "resize_75", "resize_50", "resize_25"],
+  "detectors": [{"name": "synthetic-texture-NOT-A-DEEPFAKE-MODEL", "adapter": "synthetic"}]
+}

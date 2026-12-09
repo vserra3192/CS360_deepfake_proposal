@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.DS_Store
+.env
+data/*
+!data/README.md
+weights/*
+!weights/README.md
+runs/*
+!runs/.gitkeep
+tmp/

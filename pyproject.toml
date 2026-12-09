@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs360-deepfake-robustness"
+version = "0.1.0"
+description = "Paired compression and resizing experiments for deepfake detectors"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "Pillow>=10,<14"]
+
+[project.scripts]
+deepfake-lab = "deepfake_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
