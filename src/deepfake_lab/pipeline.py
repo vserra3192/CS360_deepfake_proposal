@@ -12,7 +12,7 @@ from PIL import Image
 
 from .detectors import load_detector
 from .io import load_manifest, read_csv, sha256, write_csv, write_json
-from .metrics import aggregate_videos, bootstrap, choose_threshold, metrics
+from .metrics import aggregate_videos, bootstrap, choose_threshold, metrics, THRESHOLD_POLICIES
 from .transforms import CONDITIONS, transform
 
 SCORE_FIELDS = ["detector", "condition", "sample_id", "video_id", "source_group",
@@ -20,6 +20,8 @@ SCORE_FIELDS = ["detector", "condition", "sample_id", "video_id", "source_group"
 
 
 def validate_config(config):
+    if config.get("threshold_policy", "observed-v1") not in THRESHOLD_POLICIES:
+        raise ValueError("Unknown threshold policy")
     detectors = config.get("detectors", [])
     names = [d["name"] for d in detectors]
     if not names or len(set(names)) != len(names):
@@ -45,14 +47,30 @@ def validate_config(config):
 
 def run(manifest, config_path, output):
     config = json.loads(Path(config_path).read_text())
+    config.setdefault("threshold_policy", "midpoint-v2")
     conditions = validate_config(config)
     samples = load_manifest(manifest)
+    if config.get("cohort_commitment"):
+        from .cohort import verify_cohort
+        verify_cohort(samples, config["cohort_commitment"])
+    if config.get("expected_frames_per_video"):
+        from collections import Counter
+        counts = Counter(r["video_id"] for r in samples)
+        if set(counts.values()) != {config["expected_frames_per_video"]}:
+            raise ValueError("Prepared cohort has unexpected frame counts")
     expected_preprocessing = config.get("input_preprocessing")
     if expected_preprocessing and any(r.get("preprocessing") != expected_preprocessing for r in samples):
         raise ValueError("Input manifest is missing the required face preprocessing; run the align command first")
+    frozen = None
+    if config.get("frozen_thresholds"):
+        from .calibration import verify_frozen
+        frozen = json.loads(Path(config["frozen_thresholds"]).read_text())
+        verify_frozen(frozen, samples, config)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "config.json", config)
+    if frozen is not None:
+        write_json(output / "thresholds.frozen.json", frozen)
     write_csv(output / "manifest.resolved.csv", samples)
     try:
         git = subprocess.check_output(["git", "rev-parse", "HEAD"], stderr=subprocess.DEVNULL,
@@ -124,6 +142,11 @@ def analyze(output):
             row["score"] = float(row["score"])
             if not math.isfinite(row["score"]) or not 0 <= row["score"] <= 1:
                 raise ValueError("Invalid saved score")
+    frozen = None
+    if config.get("frozen_thresholds"):
+        frozen = json.loads((output / "thresholds.frozen.json").read_text())
+        if frozen["policy"] != config.get("threshold_policy"):
+            raise ValueError("Frozen threshold policy mismatch")
     summaries, thresholds, exclusions, video_scores = [], {}, [], []
     for spec in config["detectors"]:
         name = spec["name"]
@@ -141,7 +164,8 @@ def analyze(output):
         thresholds[name] = {}
         for level in ("frame", "video"):
             validation = aggregate_videos(val) if level == "video" else val
-            threshold = choose_threshold(validation)
+            threshold = (frozen["thresholds"][name][level] if frozen is not None else
+                         choose_threshold(validation, config.get("threshold_policy", "observed-v1")))
             thresholds[name][level] = threshold
             by_condition = {}
             for condition in conditions:

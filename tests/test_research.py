@@ -40,7 +40,8 @@ class MetricsTests(unittest.TestCase):
     def test_threshold_and_error_denominators(self):
         rows = observations()
         threshold = choose_threshold(rows)
-        self.assertEqual(threshold, .7)
+        self.assertEqual(threshold, .5)
+        self.assertEqual(choose_threshold(rows, "observed-v1"), .7)
         self.assertEqual(metrics(rows, threshold)["missed_fake_rate"], 0)
         self.assertEqual(metrics(rows, .2)["false_positive_rate"], .5)
         self.assertEqual(metrics(rows, .8)["missed_fake_rate"], .5)

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "seed": 361,
+  "compression": "c23",
+  "official_split": "test",
+  "official_revision": "b952e41cba017eb37593c39e12bd884a934791e1",
+  "split_hashes": {
+    "train": "e59386911255e6fb0a79a7808ec2210536b8c0474268342694c4bca766d1b347",
+    "val": "b48cc511f66938e05356aaa9c67e150b1e3638c355db3d745225b0022884b36e",
+    "test": "886f5a0da623c25820692e0d8dc33d197ddb1db527a7f1cfcb9bcbca60fe4f40"
+  },
+  "conversion_sha256": "2d5e03a3d4bd47ef0e8c84881f595ca1e1ba191928fa50dcd30a470a7173612f",
+  "pilot_selection_sha256": "e0635ddd14cddffffb2a5fcc198596718235388398da1d490ffa9411a3b54f50",
+  "excluded_pilot_pairs": 6,
+  "eligible_pairs": 62,
+  "eligible_source_groups": 61,
+  "validation_pairs": 10,
+  "test_pairs": 50,
+  "validation_source_groups": 10,
+  "test_source_groups": 49,
+  "validation_videos": 40,
+  "test_videos": 200,
+  "cohort_sha256": "7be541e2e3d6649d1e651939d3ad85f432bf5d0a09f6154fa020c2f33923f648",
+  "checkpoint_independence": "NOT CERTIFIED: upstream test-based checkpoint selection is possible",
+  "freshness": "Disjoint from supplied pilot, official train/val, and calibration by connected original-source components; not a person-identity audit"
+}

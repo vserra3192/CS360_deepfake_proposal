@@ -20,7 +20,12 @@ submit access forms, contact people or publish data.
 ## Calibration and comparison
 
 Threshold selection maximizes balanced accuracy on **baseline validation only**.
-Ties choose the threshold nearest 0.5, then the larger threshold. Frame and mean
+The full study uses `midpoint-v2`: candidate thresholds are midpoints between
+adjacent distinct calibration scores, plus 0 (all fake) and the next representable
+float above 1 (all real). If a midpoint rounds to its lower endpoint, use the
+upper endpoint. Minimize FN × number-real + FP × number-fake, exactly equivalent
+to maximizing balanced accuracy. Among equal objectives choose the candidate
+nearest 0.5, then the larger candidate. Frame and mean
 video scores receive separate thresholds, frozen across test conditions. Edited
 validation scores are stored but never used for calibration. The primary endpoint
 is video-level performance; frame-level results are supplementary.
@@ -80,3 +85,17 @@ real experiment remains a pilot until dataset coverage, source identities and
 checkpoint history are audited at the intended study scale. Four evaluation
 groups yield coarse error rates and unstable bootstrap intervals. Do not use the
 pilot as the final result or tune test selection/thresholds after seeing scores.
+
+## Frozen fresh cohort and threshold policy
+
+See [full-study preparation](full-study-preparation.md) for the new cohort and
+[provenance audit](provenance-audit.md) for the checkpoint limitations. The pilot
+remains an exploratory result under `observed-v1`; do not relabel it as using the
+new rule or reuse its numerical thresholds. Old saved runs without a policy retain
+`observed-v1` on reanalysis. New runs record `midpoint-v2` unless explicitly set.
+
+The statistical unit for fresh-cohort bootstrap is a connected component of both
+manipulation-pair links and shared original YouTube sources, not merely a pair.
+The primary endpoint is the paired video AUC change for each edit/model; error
+rates use the baseline-calibrated threshold. Eight conditions include baseline;
+intervals are descriptive, not multiplicity-adjusted hypothesis tests.

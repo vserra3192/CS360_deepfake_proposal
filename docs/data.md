@@ -72,3 +72,32 @@ and after accepting the dataset terms through the official request process.
 Dataset files and original/manipulated video pair IDs remain under gitignored
 `data/`. Public experiment notes report aggregate results, not media or access links.
 The public README contains the complete command sequence.
+
+## Fresh full-study cohort
+
+The frozen selection is documented in [full-study-preparation.md](full-study-preparation.md).
+Use `plan-fresh`, not another unfiltered pilot selection: it excludes all pilot
+sources and groups shared original YouTube sources across official splits.
+The public lock commits to 40 calibration and 200 evaluation videos, without
+publishing restricted media or individual detector results.
+
+On Victor's Mac, cloud offloading in Documents caused `Errno 60` while reading
+checkpoint, dataset and Python dependency files, including newly downloaded videos. Local asset
+storage is verified outside synced Documents at
+`~/Library/Caches/CS360_deepfake_proposal/`; repository paths point there through
+ignored symbolic links. `.venv` also links to a rebuilt local environment using
+the recorded dependency versions. Original asset and environment folders are
+preserved as cloud backups.
+File presence alone is insufficient: rerun the integrity audit before inference.
+Never infer a successful read from a filename or an apparent file size.
+
+The reproducible integrity check is:
+
+```bash
+PYTHONPATH=src python scripts/audit_fresh_cohort.py
+```
+
+It checks the frozen video metadata, original-source separation, local download
+hashes, full video decoding, exact duplicate overlap, and all three model/predictor
+hashes. Private per-video audit records stay in `data/fresh-plan/`; the public
+aggregate record is `docs/cohort-audit.json` when the complete check succeeds.

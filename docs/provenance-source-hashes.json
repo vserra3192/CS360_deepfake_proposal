@@ -1,0 +1,26 @@
+[
+  {
+    "source": "https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/preprocessing/rearrange.py",
+    "sha256": "4a631f07273b978121e865d9f89cc1fe572ad085ce248bcdf7de6b7a93417f9e"
+  },
+  {
+    "source": "https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/training/config/detector/efficientnetb4.yaml",
+    "sha256": "21f4991c7cca65ae1b706c7b03abbf6d54547570b54f199808017ce62ef1c5b0"
+  },
+  {
+    "source": "https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/training/config/detector/xception.yaml",
+    "sha256": "66157eaadb0736adea7c42e1e0bf65254160b90810a231fb1efdc73240188837"
+  },
+  {
+    "source": "https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/training/dataset/abstract_dataset.py",
+    "sha256": "34e6885eea7cf53baf109bf6225378af775016a11648f25241ad578e09f9714b"
+  },
+  {
+    "source": "https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/training/train.py",
+    "sha256": "ae0197ec834eaaaf38e67da250bdb7b0e94867c8851433405f6b23ff2277d24c"
+  },
+  {
+    "source": "https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/training/trainer/trainer.py",
+    "sha256": "919206692169475bd6aad87ae78f6f1176001882652ce26cc14a1ac3b06c8b4d"
+  }
+]

@@ -13,3 +13,7 @@ weights/*
 runs/*
 !runs/.gitkeep
 tmp/
+
+# Local environment symlink and preserved cloud-backed environment
+.venv
+.venv.cloud-backup-20261210/

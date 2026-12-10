@@ -48,9 +48,11 @@ exact checkpoint history. Do not describe both as identically trained.
 
 The pilot conservatively excludes all official FF++ training and validation IDs
 and partitions official test pairs into disjoint calibration/evaluation groups.
-Grouping follows official source pairs; underlying YouTube identity relationships
-have not received a separate audit. Report this as a pilot, not a certified
-unseen-data benchmark or an architecture-only comparison.
+Grouping follows official source pairs; that historical selection did not audit original YouTube relationships. The fresh
+cohort now does: see [provenance audit](provenance-audit.md). Checkpoint independence
+remains unverified because upstream can select checkpoints on official test
+performance. Do not claim a certified unseen-data benchmark or architecture-only
+comparison.
 
 ## Verification and extension
 

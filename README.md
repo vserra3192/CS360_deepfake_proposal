@@ -18,6 +18,16 @@ and resizing affect pretrained deepfake detection.
 - Data, checkpoints, approval scripts and individual prediction logs remain local
   and gitignored. This code repository contains source and permitted aggregate findings.
 
+The fresh study now has a frozen selection of **200 evaluation videos + 40 separate
+calibration videos**, excluding pilot and shared original sources. Threshold
+selection uses a tested midpoint rule and a calibration-only command. All 240
+videos passed decoding/hash checks; **31 software tests passed**. See
+[full-study preparation](docs/full-study-preparation.md), the
+[provenance audit](docs/provenance-audit.md), and saved
+[presentation scope wording](docs/presentation-notes.md). The checkpoint audit
+could not certify independence from upstream test-based model selection; do not
+call this an independently unseen benchmark.
+
 See [pilot results](docs/pilot-results.md) for the latest completed run and limitations,
 [model details](docs/models.md) for provenance, and [validation](docs/validation.md)
 for what has actually been tested.

@@ -1,0 +1,33 @@
+{
+  "cohort_sha256": "7be541e2e3d6649d1e651939d3ad85f432bf5d0a09f6154fa020c2f33923f648",
+  "videos": 240,
+  "bytes": 446602987,
+  "counts": {
+    "validation": {
+      "original": 20,
+      "Deepfakes": 10,
+      "Face2Face": 10
+    },
+    "test": {
+      "original": 100,
+      "Deepfakes": 50,
+      "Face2Face": 50
+    }
+  },
+  "codecs": {
+    "h264": 240
+  },
+  "full_video_decode_failures": 0,
+  "cross_split_exact_duplicates": 0,
+  "pilot_exact_duplicates": 0,
+  "excluded_source_overlap": 0,
+  "calibration_evaluation_source_overlap": 0,
+  "asset_sha256": {
+    "xception": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+    "efficientnetb4": "74cbd82d7be1bf5e6adec717824274a95b4509b02e1e78401608d32b3cbeaf0f",
+    "landmarks": "8cae4375589dd915d9a0a881101bed1bbb4e9887e35e63b024388f1ca25ff869"
+  },
+  "checkpoint_independence": "NOT CERTIFIED",
+  "evaluation_detector_inference": "not run",
+  "verification": "Official-source metadata, local download hashes, full FFmpeg video decoding; not publisher-signed media checksums"
+}

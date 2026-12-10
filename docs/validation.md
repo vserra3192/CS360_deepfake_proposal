@@ -62,3 +62,34 @@ execution is separate from the local validation documented here.
 The initial 16 tests passed and the synthetic demonstration produced 576 scores
 from 72 frames across eight conditions. It remains available locally under
 `runs/demo`, clearly labeled as synthetic and unsuitable as research evidence.
+
+## Fresh-study preparation verification — December 10, 2026
+
+**31 tests passed against the installed package**, including both pretrained
+checkpoint inference checks and the alignment/FFmpeg integrations. The rebuilt
+local environment completed the suite in about 18 seconds. Earlier cloud-backed
+imports stalled; the original environment is preserved and `.venv` now points to
+local cache storage using the same recorded direct dependency versions.
+
+New checks cover exact balanced-accuracy threshold optimization with imbalanced
+classes, gap midpoint selection, tied/extreme/nonfinite and adjacent-float scores,
+legacy threshold preservation, transitive source relationships, exact component
+allocation, changed cohort rejection and incomplete frame counts. Calibration
+succeeds even when evaluation images are absent, and full inference uses its frozen
+thresholds rather than selecting them again. Changed calibration inputs are
+rejected before inference. Existing tests verify that evaluation and edited
+calibration scores cannot affect thresholds.
+
+The real fresh selection reproduced identically with a different absolute data
+root. Its committed portable hash is stable; removing a video is rejected. All
+four original pilot thresholds reproduced exactly with `observed-v1`, and the
+historical pilot results were not rewritten.
+
+The 240 fresh videos (446,602,987 bytes) passed full FFmpeg decoding, local download
+hash verification and original-source overlap checks. All three model/predictor
+hashes matched. See [aggregate audit](cohort-audit.json). This verifies assets and
+pipeline behavior; it does not resolve the upstream model-selection history
+identified in [provenance-audit.md](provenance-audit.md).
+
+No detector inference has been run on the fresh evaluation cohort. New numerical
+thresholds remain to be obtained from baseline calibration after frame preparation.

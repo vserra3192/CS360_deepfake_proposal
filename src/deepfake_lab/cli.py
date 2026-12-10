@@ -22,6 +22,10 @@ def main():
     experiment.add_argument("--manifest", required=True)
     experiment.add_argument("--config", required=True)
     experiment.add_argument("--output", required=True)
+    calibration = sub.add_parser("calibrate", help="Score baseline calibration only and freeze thresholds")
+    calibration.add_argument("--manifest", required=True)
+    calibration.add_argument("--config", required=True)
+    calibration.add_argument("--output", required=True)
     report = sub.add_parser("analyze", help="Rebuild analysis from an existing run")
     report.add_argument("run_directory")
     weights = sub.add_parser("fetch-weights", help="Download and hash-check official detector and alignment weights")
@@ -36,6 +40,15 @@ def main():
     plan.add_argument("--test-groups", type=int, default=4)
     plan.add_argument("--seed", type=int, default=360)
     plan.add_argument("--compression", choices=["raw", "c23", "c40"], default="c23")
+    fresh = sub.add_parser("plan-fresh", help="Exclude pilot and shared original sources; freeze a fresh cohort")
+    fresh.add_argument("--root", default="data/ffpp")
+    fresh.add_argument("--metadata", default="data/ffpp_metadata")
+    fresh.add_argument("--pilot-selection", default="data/pilot-plan/selection.json")
+    fresh.add_argument("--output", required=True)
+    fresh.add_argument("--validation-pairs", type=int, default=10)
+    fresh.add_argument("--test-pairs", type=int, default=50)
+    fresh.add_argument("--seed", type=int, default=361)
+    sub.add_parser("fetch-sources", help="Fetch pinned public original-source mapping")
     download = sub.add_parser("download-ffpp", help="Use your approved local downloader for the selected videos on EU2")
     download.add_argument("--manifest", required=True)
     download.add_argument("--approved-script", required=True)
@@ -53,6 +66,9 @@ def main():
             print(extract(args.manifest, args.output, args.frames))
         elif args.command == "run":
             print(run(args.manifest, args.config, args.output))
+        elif args.command == "calibrate":
+            from .calibration import calibrate
+            print(calibrate(args.manifest, args.config, args.output))
         elif args.command == "analyze":
             analyze(args.run_directory)
             print("Analysis rebuilt")
@@ -66,6 +82,13 @@ def main():
             from .ffpp import plan
             print(plan(args.root, args.splits, args.output, args.validation_groups,
                        args.test_groups, args.seed, args.compression))
+        elif args.command == "fetch-sources":
+            from .cohort import fetch_sources
+            print(fetch_sources("data/ffpp_metadata"))
+        elif args.command == "plan-fresh":
+            from .cohort import plan_fresh
+            print(plan_fresh(args.root, args.metadata, args.pilot_selection, args.output,
+                             args.validation_pairs, args.test_pairs, args.seed))
         elif args.command == "download-ffpp":
             from .download import download_selected
             print(download_selected(args.manifest, args.approved_script))

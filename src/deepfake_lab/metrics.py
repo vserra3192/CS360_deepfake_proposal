@@ -33,7 +33,7 @@ def metrics(rows, threshold):
     }
 
 
-def choose_threshold(rows):
+def _legacy_threshold(rows):
     if {r["label"] for r in rows} != {0, 1}:
         raise ValueError("Threshold calibration needs both validation classes")
     scores = sorted({r["score"] for r in rows})
@@ -45,6 +45,48 @@ def choose_threshold(rows):
         return (result["missed_fake_rate"] + result["false_positive_rate"],
                 abs(threshold - .5), -threshold)
     return min(candidates, key=objective)
+
+
+THRESHOLD_POLICIES = ("observed-v1", "midpoint-v2")
+
+
+def choose_threshold(rows, policy="midpoint-v2"):
+    """Balanced accuracy on baseline calibration; no evaluation observations.
+
+    v2 uses interior gap midpoints, plus 0 (all fake) and nextafter(1, inf)
+    (all real). Exact integer error counts avoid floating-point objective ties.
+    If a midpoint rounds down to its lower endpoint, use the upper endpoint.
+    """
+    if policy not in THRESHOLD_POLICIES:
+        raise ValueError("Unknown threshold policy: " + policy)
+    if {r["label"] for r in rows} != {0, 1}:
+        raise ValueError("Threshold calibration needs both validation classes")
+    if any(not np.isfinite(r["score"]) or not 0 <= r["score"] <= 1 for r in rows):
+        raise ValueError("Calibration scores must be finite probabilities")
+    if policy == "observed-v1":
+        return _legacy_threshold(rows)
+    grouped = defaultdict(lambda: [0, 0])
+    for row in rows:
+        grouped[float(row["score"])][row["label"]] += 1
+    scores = sorted(grouped)
+    negatives = sum(r["label"] == 0 for r in rows)
+    positives = len(rows) - negatives
+    fn, fp = 0, negatives
+    candidates = [(fp * positives, .5, 0.0)]
+    for index, lower in enumerate(scores):
+        real, fake = grouped[lower]
+        fn += fake
+        fp -= real
+        if index + 1 < len(scores):
+            upper = scores[index + 1]
+            threshold = lower + (upper - lower) / 2
+            if threshold <= lower:
+                threshold = upper
+        else:
+            threshold = float(np.nextafter(1.0, np.inf))
+        candidates.append((fn * negatives + fp * positives,
+                           abs(threshold - .5), -threshold))
+    return -min(candidates)[2]
 
 
 def aggregate_videos(rows):

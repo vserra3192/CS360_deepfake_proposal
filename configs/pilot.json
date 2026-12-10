@@ -44,5 +44,6 @@
       "preprocessing": "Upstream 256px dlib alignment ONCE, then edits; RGB OpenCV cubic resize to 256, mean/std 0.5, softmax class 1=fake.",
       "overlap_audit": "Pilot planned from official FF++ test pairs only, with all official train/val IDs excluded. Calibration/test groups disjoint. Checkpoint training identity audit remains incomplete; no certified unseen-data claim."
     }
-  ]
+  ],
+  "threshold_policy": "observed-v1"
 }
