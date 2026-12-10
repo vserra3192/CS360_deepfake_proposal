@@ -175,6 +175,12 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_config(dict(self.spec, purpose="research"))
 
+    def test_required_face_preprocessing_rejected_before_scoring(self):
+        write_json(self.config, dict(self.spec, input_preprocessing="deepfakebench-aligned-256"))
+        with self.assertRaisesRegex(ValueError, "face preprocessing"):
+            run(self.manifest, self.config, self.output)
+        self.assertFalse(self.output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

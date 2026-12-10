@@ -47,6 +47,9 @@ def run(manifest, config_path, output):
     config = json.loads(Path(config_path).read_text())
     conditions = validate_config(config)
     samples = load_manifest(manifest)
+    expected_preprocessing = config.get("input_preprocessing")
+    if expected_preprocessing and any(r.get("preprocessing") != expected_preprocessing for r in samples):
+        raise ValueError("Input manifest is missing the required face preprocessing; run the align command first")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "config.json", config)
@@ -57,13 +60,22 @@ def run(manifest, config_path, output):
         dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())
     except (OSError, subprocess.CalledProcessError):
         git, dirty = None, True
+    packages = {p: version(p) for p in ("numpy", "Pillow")}
+    from importlib.metadata import PackageNotFoundError
+    for package in ("torch", "efficientnet-pytorch", "opencv-python-headless", "scikit-image", "dlib"):
+        try:
+            packages[package] = version(package)
+        except PackageNotFoundError:
+            pass
     write_json(output / "provenance.json", {
         "created_utc": datetime.now(timezone.utc).isoformat(), "git_commit": git,
         "git_dirty": dirty, "python": platform.python_version(), "platform": platform.platform(),
-        "packages": {p: version(p) for p in ("numpy", "Pillow")},
+        "packages": packages,
         "manifest_sha256": sha256(manifest), "config_sha256": sha256(config_path),
         "input_sha256": {r["sample_id"]: sha256(r["path"]) if Path(r["path"]).is_file() else None
                          for r in samples},
+        "code_sha256": {str(p.relative_to(Path(__file__).parent)): sha256(p)
+                        for p in sorted(Path(__file__).parent.rglob("*.py"))},
         "purpose": config.get("purpose", "research"),
     })
     scores = []

@@ -24,6 +24,25 @@ def main():
     experiment.add_argument("--output", required=True)
     report = sub.add_parser("analyze", help="Rebuild analysis from an existing run")
     report.add_argument("run_directory")
+    weights = sub.add_parser("fetch-weights", help="Download and hash-check official detector and alignment weights")
+    weights.add_argument("--output", default="weights/deepfakebench")
+    splits = sub.add_parser("fetch-splits", help="Download public official dataset split metadata only")
+    splits.add_argument("--output", default="data/ffpp_metadata")
+    plan = sub.add_parser("plan-ffpp", help="Select balanced calibration/test groups from official FF++ test pairs")
+    plan.add_argument("--root", default="data/ffpp")
+    plan.add_argument("--splits", default="data/ffpp_metadata")
+    plan.add_argument("--output", required=True)
+    plan.add_argument("--validation-groups", type=int, default=2)
+    plan.add_argument("--test-groups", type=int, default=4)
+    plan.add_argument("--seed", type=int, default=360)
+    plan.add_argument("--compression", choices=["raw", "c23", "c40"], default="c23")
+    download = sub.add_parser("download-ffpp", help="Use your approved local downloader for the selected videos on EU2")
+    download.add_argument("--manifest", required=True)
+    download.add_argument("--approved-script", required=True)
+    align = sub.add_parser("align", help="Align original faces once before applying experimental edits")
+    align.add_argument("--manifest", required=True)
+    align.add_argument("--output", required=True)
+    align.add_argument("--predictor", default="weights/deepfakebench/shape_predictor_81_face_landmarks.dat")
     args = parser.parse_args()
     try:
         if args.command == "demo":
@@ -34,9 +53,25 @@ def main():
             print(extract(args.manifest, args.output, args.frames))
         elif args.command == "run":
             print(run(args.manifest, args.config, args.output))
-        else:
+        elif args.command == "analyze":
             analyze(args.run_directory)
             print("Analysis rebuilt")
+        elif args.command == "fetch-weights":
+            from .assets import fetch_weights
+            print(fetch_weights(args.output))
+        elif args.command == "fetch-splits":
+            from .ffpp import fetch_splits
+            print(fetch_splits(args.output))
+        elif args.command == "plan-ffpp":
+            from .ffpp import plan
+            print(plan(args.root, args.splits, args.output, args.validation_groups,
+                       args.test_groups, args.seed, args.compression))
+        elif args.command == "download-ffpp":
+            from .download import download_selected
+            print(download_selected(args.manifest, args.approved_script))
+        elif args.command == "align":
+            from .align import align
+            print(align(args.manifest, args.output, args.predictor))
     except (ValueError, RuntimeError, OSError, ImportError, KeyError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return_code = 1

@@ -1,47 +1,64 @@
-# Integrating real detectors
+# Installed pretrained detectors
 
-The scaffold does not claim that generic ImageNet Xception or EfficientNet weights
-detect deepfakes. Select **deepfake-trained** checkpoints, verify the exact
-architecture and preprocessing, and audit their training data before naming the
-final two detectors. MesoInception is an alternative, not an extra required model.
+The project now provides `deepfake_lab.pretrained:DeepfakeBenchDetector` for
+**Xception** and **EfficientNet-B4** using the official
+[DeepfakeBench v1.0.1 detector release](https://github.com/SCLBD/DeepfakeBench/releases/tag/v1.0.1).
+These are trained detector checkpoints, not the ImageNet backbone downloads.
 
-Install each model's dependencies in the experiment environment and record their
-versions (`python -m pip freeze > runs/pilot-001/environment.txt`). Follow the
-upstream checkpoint's license, loader and inference implementation. For PyTorch
-state dictionaries, see the official [saving/loading guide](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html).
-Checkpoint formats and class conventions vary; there is no universal loader.
+| Model | Asset | SHA-256 |
+| --- | --- | --- |
+| Xception | xception_best.pth | dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47 |
+| EfficientNet-B4 | effnb4_best.pth | 74cbd82d7be1bf5e6adec717824274a95b4509b02e1e78401608d32b3cbeaf0f |
+| Alignment | shape_predictor_81_face_landmarks.dat (v1.0.0) | 8cae4375589dd915d9a0a881101bed1bbb4e9887e35e63b024388f1ca25ff869 |
 
-1. Create an importable Python package such as `project_detectors` and install it
-   into the environment. Start from `examples/detector_adapter.py`.
-2. Implement a constructor that loads the chosen architecture/checkpoint, verifies
-   its hash, fixes seeds as needed and enters evaluation mode. Implement
-   `predict(image)` accepting a PIL RGB image and returning a scalar **P(fake)**.
-   Setup failures must raise; never substitute synthetic scores. Per-image
-   failures are recorded and exclude the video from the matched test cohort.
-3. Match input size, interpolation, RGB/BGR order, normalization, face handling,
-   output activation and fake-class index to the original implementation. Disable
-   random test augmentation unless a fixed, documented protocol requires it.
-4. Configure `adapter` as `project_detectors.xception:Detector` and pass constructor
-   parameters through `kwargs`. The config can list multiple independent adapters.
-5. Fill `checkpoint_sha256`, `training_data`, `preprocessing`, and `overlap_audit`.
-   These are required audit records, not automated proof of no overlap. The adapter
-   should independently compare the actual checkpoint hash against its expected
-   value; the example includes this check. Record the checkpoint URL, upstream
-   revision, license and all known train/validation identities in the audit.
-6. Compare a small reference batch with upstream inference before running the pilot.
-   Check deterministic repeatability, class polarity and numerical agreement.
+`deepfake-lab fetch-weights` downloads and verifies these files in
+`weights/deepfakebench/`. Hashes were recorded from the official release assets
+on December 10, 2026; they detect subsequent changes, not an independent publisher
+signature. Inference rechecks hashes and strictly loads every checkpoint key.
+PyTorch uses `weights_only=True`, evaluation mode and inference mode.
 
-The experiment transforms the original decoded image first; the adapter then
-applies model preprocessing. Resizing back to the model's fixed input size belongs
-inside the adapter. JPEG uses Pillow quality 95/75/50/25 with 4:2:0 subsampling;
-resizing uses Lanczos at 75/50/25 percent. All settings are identical across labels.
+## Architecture and input conventions
 
-Choose and document face handling explicitly: running face detection separately
-on edited frames measures the whole deployed pipeline, including face-detection
-failures; reusing baseline crop coordinates isolates more of the classifier effect.
-The provided adapter interface supports per-image processing. Reusing baseline
-coordinates requires your adapter/preparation code to supply that mapping or a
-separately documented pre-cropped experiment. No face detector is bundled.
+Selected upstream source is included at revision
+`f188b1c105465e2e5377eb536a95022ae0e4522d`, with attribution and license in
+`src/deepfake_lab/vendor/deepfakebench/`. Only registry wiring and the equivalent
+landmark-array conversion were changed. Architecture layers and computations remain
+upstream. EfficientNet uses `efficientnet-pytorch==0.7.1`, including the upstream
+custom input stem and classification head; torchvision's B4 is not interchangeable.
 
-Config files can import Python adapters and should be treated as trusted code.
-No model checkpoint was downloaded or validated while building this foundation.
+The original frame is aligned once using the largest dlib face and upstream five
+points from the 81-landmark predictor. Output is a 256 × 256 PNG with scale 1.3.
+Experimental JPEG/resizing is applied **after** alignment. The detector then uses
+RGB, OpenCV cubic resizing to 256 × 256, tensor conversion to [0,1], and mean/std
+[0.5,0.5,0.5]. Softmax class index 1 is fake. No random test augmentation is used.
+
+This is a fixed-face-crop experiment. It does not measure the effect of edits on
+face detection, and resize percentages refer to the 256-pixel crop. Alignment
+failures and video exclusions are retained in local preparation logs.
+
+## Training provenance and limits
+
+The [release-tag Xception config](https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/training/config/detector/xception.yaml)
+lists FaceForensics++ training; the
+[release-tag B4 config](https://github.com/SCLBD/DeepfakeBench/blob/v1.0.1/training/config/detector/efficientnetb4.yaml)
+lists FF-NT (NeuralTextures). Both specify c23 and 256-pixel inputs. The release
+provides state dictionaries, not an independently verifiable per-checkpoint list
+of training identities. Config files document intended settings but do not prove
+exact checkpoint history. Do not describe both as identically trained.
+
+The pilot conservatively excludes all official FF++ training and validation IDs
+and partitions official test pairs into disjoint calibration/evaluation groups.
+Grouping follows official source pairs; underlying YouTube identity relationships
+have not received a separate audit. Report this as a pilot, not a certified
+unseen-data benchmark or an architecture-only comparison.
+
+## Verification and extension
+
+Both weights load strictly and produce deterministic finite CPU probabilities.
+`scripts/verify_pretrained.py` compares the adapter against upstream network
+forward calls on baseline, JPEG-25 and resize-25 face images. See validation.md.
+
+For other detectors, the generic `module:Class` interface and
+`configs/research.example.json` remain available. Implement `predict(PIL RGB)`
+returning P(fake), record training/checkpoint/preprocessing provenance, and verify
+against the upstream implementation before adding a detector to a study.

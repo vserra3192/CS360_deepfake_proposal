@@ -4,7 +4,9 @@ from html import escape
 
 def render_report(output, summaries, config):
     demo = config.get("purpose") == "synthetic-smoke-test"
-    title = "SYNTHETIC DEMO — NOT RESEARCH RESULTS" if demo else "Deepfake robustness experiment"
+    title = ("SYNTHETIC DEMO — NOT RESEARCH RESULTS" if demo else
+             "PRELIMINARY PILOT — Deepfake robustness" if config.get("purpose") == "research-pilot"
+             else "Deepfake robustness experiment")
     columns = ["detector", "level", "condition", "n", "auc", "auc_delta",
                "missed_fake_rate", "false_positive_rate", "threshold"]
     def fmt(value):

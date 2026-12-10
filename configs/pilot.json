@@ -1,0 +1,48 @@
+{
+  "purpose": "research-pilot",
+  "seed": 360,
+  "bootstrap_iterations": 1000,
+  "conditions": [
+    "baseline",
+    "jpeg_95",
+    "jpeg_75",
+    "jpeg_50",
+    "jpeg_25",
+    "resize_75",
+    "resize_50",
+    "resize_25"
+  ],
+  "input_preprocessing": "deepfakebench-aligned-256",
+  "detectors": [
+    {
+      "name": "xception",
+      "adapter": "deepfake_lab.pretrained:DeepfakeBenchDetector",
+      "kwargs": {
+        "architecture": "xception",
+        "checkpoint": "weights/deepfakebench/xception_best.pth",
+        "expected_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+        "device": "cpu",
+        "threads": 4
+      },
+      "checkpoint_sha256": "dd61186f9ac8e99aae85982cae338b555dfaeef042f6b699e5a55cae3998ba47",
+      "training_data": "Official DeepfakeBench v1.0.1 release; FF++-based benchmark training. Exact per-checkpoint identity list is not included in the release. See docs/models.md.",
+      "preprocessing": "Upstream 256px dlib alignment ONCE, then edits; RGB OpenCV cubic resize to 256, mean/std 0.5, softmax class 1=fake.",
+      "overlap_audit": "Pilot planned from official FF++ test pairs only, with all official train/val IDs excluded. Calibration/test groups disjoint. Checkpoint training identity audit remains incomplete; no certified unseen-data claim."
+    },
+    {
+      "name": "efficientnetb4",
+      "adapter": "deepfake_lab.pretrained:DeepfakeBenchDetector",
+      "kwargs": {
+        "architecture": "efficientnetb4",
+        "checkpoint": "weights/deepfakebench/effnb4_best.pth",
+        "expected_sha256": "74cbd82d7be1bf5e6adec717824274a95b4509b02e1e78401608d32b3cbeaf0f",
+        "device": "cpu",
+        "threads": 4
+      },
+      "checkpoint_sha256": "74cbd82d7be1bf5e6adec717824274a95b4509b02e1e78401608d32b3cbeaf0f",
+      "training_data": "Official DeepfakeBench v1.0.1 release; FF++-based benchmark training. Exact per-checkpoint identity list is not included in the release. See docs/models.md.",
+      "preprocessing": "Upstream 256px dlib alignment ONCE, then edits; RGB OpenCV cubic resize to 256, mean/std 0.5, softmax class 1=fake.",
+      "overlap_audit": "Pilot planned from official FF++ test pairs only, with all official train/val IDs excluded. Calibration/test groups disjoint. Checkpoint training identity audit remains incomplete; no certified unseen-data claim."
+    }
+  ]
+}

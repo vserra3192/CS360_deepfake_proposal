@@ -42,7 +42,7 @@ def extract(manifest, output, frames=10):
             rows.extend(current)
         except Exception as exc:
             failures.append({"video_id": video["video_id"], "error": str(exc)})
-    write_csv(output / "manifest.csv", rows, FIELDS + ["timestamp_seconds"])
+    write_csv(output / "manifest.csv", rows, list(videos[0]) + ["timestamp_seconds"])
     write_csv(output / "extraction_failures.csv", failures, ["video_id", "error"])
     write_json(output / "extraction.json", {"frames_per_video": frames,
                "sampling": "bin-center timestamps over video duration", "source_manifest": str(Path(manifest).resolve()),

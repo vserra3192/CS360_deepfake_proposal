@@ -9,8 +9,14 @@ description = "Paired compression and resizing experiments for deepfake detector
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24,<3", "Pillow>=10,<14"]
 
+[project.optional-dependencies]
+research = ["torch>=2.6,<3", "efficientnet-pytorch==0.7.1", "opencv-python-headless>=4.10,<5", "scikit-image>=0.24,<1", "dlib==20.0.0", "tqdm>=4.66,<5"]
+
 [project.scripts]
 deepfake-lab = "deepfake_lab.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"deepfake_lab.vendor.deepfakebench" = ["LICENSE", "NOTICE.md"]

@@ -1,3 +1,4 @@
-Store verified deepfake-trained checkpoints here. Binary weights are ignored by
-Git. Record source, license, SHA-256, training split and preprocessing in your
-model audit; see ../docs/models.md.
+Run `deepfake-lab fetch-weights` to download and hash-check the official
+DeepfakeBench Xception, EfficientNet-B4 and 81-landmark alignment weights into
+`weights/deepfakebench/`. Files and local download provenance are gitignored.
+See ../docs/models.md for versions, source links, hashes and training limitations.

@@ -3,8 +3,9 @@
 Request [FaceForensics++](https://github.com/ondyari/FaceForensics) through the
 official access process and use its provided download instructions after approval.
 [Celeb-DF v2](https://github.com/yuezunli/celeb-deepfakeforensics) is the proposed
-backup or external evaluation dataset. Access requests are not submitted by this
-repository. Keep licensed media and weights out of Git.
+backup or external evaluation dataset. Victor submitted the official request and received approval on December 10, 2026.
+Anwit must agree to the dataset terms before accessing shared media. Keep licensed
+media, the approval email, download script and weights out of Git.
 
 The project consumes explicit CSV manifests instead of guessing labels from
 filenames. See `examples/manifest.csv`; its paths are illustrative, not real data.
@@ -43,5 +44,31 @@ frame excludes that video's entire frame set and causes a nonzero exit. Review
 `extraction_failures.csv`; the command never silently turns failed videos into a
 smaller nominal study. Do not rerun into the same output directory.
 
-Extraction currently produces full frames. Face crop/alignment must be chosen to
-match the real detector and documented before research runs (see models.md).
+Extraction produces full frames. Run `deepfake-lab align` next to produce fixed
+256-pixel face crops using the implemented DeepfakeBench alignment. The pilot
+configuration requires the alignment marker in its input manifest (see models.md).
+
+## Reproducing the selected pilot
+
+`fetch-splits` downloads and hash-checks public train/val/test lists at pinned
+FaceForensics revision `b952e41cba017eb37593c39e12bd884a934791e1`.
+`plan-ffpp` selects six disjoint source pairs from the official test list with seed
+360, then partitions them into two calibration pairs and four evaluation pairs.
+It never uses official training or validation identities. For every pair, it selects
+two originals and two fakes, balanced between Deepfakes and Face2Face.
+
+The default is c23 for a small first download. Use `--compression raw` in a fresh
+plan for a larger losslessly encoded baseline experiment. Do not compare runs
+across baseline compression variants without documenting the change.
+
+The approved downloader's `--num_videos` option takes the first videos in its file
+list; it does not select our held-out pairs. The `download-ffpp` wrapper therefore
+uses the approved local script's EU2 settings and download function for precisely
+the paths in the frozen manifest. It switches the same server to HTTPS, keeps
+partial files outside the public repository, and records completed hashes. It does
+not contain or distribute the approval-only script URL. Run it only after approval
+and after accepting the dataset terms through the official request process.
+
+Dataset files and original/manipulated video pair IDs remain under gitignored
+`data/`. Public experiment notes report aggregate results, not media or access links.
+The public README contains the complete command sequence.

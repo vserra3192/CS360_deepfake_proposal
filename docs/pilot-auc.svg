@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 562" role="img" aria-label="Video AUC by detector and condition">
+<rect width="100%" height="100%" fill="white"/>
+<text x="300" y="20" fill="#111">Video AUC (bar scale 0 to 1)</text>
+<text x="8" y="52" fill="#111" font-size="13"><title>xception / baseline</title>xception / baseline</text>
+<rect x="300" y="35" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="35" width="500.0" height="22" fill="#147d92"/>
+<text x="815" y="52" fill="#111">1.000</text>
+<text x="8" y="84" fill="#111" font-size="13"><title>xception / jpeg_95</title>xception / jpeg_95</text>
+<rect x="300" y="67" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="67" width="500.0" height="22" fill="#147d92"/>
+<text x="815" y="84" fill="#111">1.000</text>
+<text x="8" y="116" fill="#111" font-size="13"><title>xception / jpeg_75</title>xception / jpeg_75</text>
+<rect x="300" y="99" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="99" width="500.0" height="22" fill="#147d92"/>
+<text x="815" y="116" fill="#111">1.000</text>
+<text x="8" y="148" fill="#111" font-size="13"><title>xception / jpeg_50</title>xception / jpeg_50</text>
+<rect x="300" y="131" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="131" width="476.5625" height="22" fill="#147d92"/>
+<text x="815" y="148" fill="#111">0.953</text>
+<text x="8" y="180" fill="#111" font-size="13"><title>xception / jpeg_25</title>xception / jpeg_25</text>
+<rect x="300" y="163" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="163" width="453.125" height="22" fill="#147d92"/>
+<text x="815" y="180" fill="#111">0.906</text>
+<text x="8" y="212" fill="#111" font-size="13"><title>xception / resize_75</title>xception / resize_75</text>
+<rect x="300" y="195" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="195" width="500.0" height="22" fill="#147d92"/>
+<text x="815" y="212" fill="#111">1.000</text>
+<text x="8" y="244" fill="#111" font-size="13"><title>xception / resize_50</title>xception / resize_50</text>
+<rect x="300" y="227" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="227" width="492.1875" height="22" fill="#147d92"/>
+<text x="815" y="244" fill="#111">0.984</text>
+<text x="8" y="276" fill="#111" font-size="13"><title>xception / resize_25</title>xception / resize_25</text>
+<rect x="300" y="259" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="259" width="500.0" height="22" fill="#147d92"/>
+<text x="815" y="276" fill="#111">1.000</text>
+<text x="8" y="308" fill="#111" font-size="13"><title>efficientnetb4 / baseline</title>efficientnetb4 / baseline</text>
+<rect x="300" y="291" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="291" width="484.375" height="22" fill="#147d92"/>
+<text x="815" y="308" fill="#111">0.969</text>
+<text x="8" y="340" fill="#111" font-size="13"><title>efficientnetb4 / jpeg_95</title>efficientnetb4 / jpeg_95</text>
+<rect x="300" y="323" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="323" width="484.375" height="22" fill="#147d92"/>
+<text x="815" y="340" fill="#111">0.969</text>
+<text x="8" y="372" fill="#111" font-size="13"><title>efficientnetb4 / jpeg_75</title>efficientnetb4 / jpeg_75</text>
+<rect x="300" y="355" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="355" width="484.375" height="22" fill="#147d92"/>
+<text x="815" y="372" fill="#111">0.969</text>
+<text x="8" y="404" fill="#111" font-size="13"><title>efficientnetb4 / jpeg_50</title>efficientnetb4 / jpeg_50</text>
+<rect x="300" y="387" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="387" width="484.375" height="22" fill="#147d92"/>
+<text x="815" y="404" fill="#111">0.969</text>
+<text x="8" y="436" fill="#111" font-size="13"><title>efficientnetb4 / jpeg_25</title>efficientnetb4 / jpeg_25</text>
+<rect x="300" y="419" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="419" width="445.3125" height="22" fill="#147d92"/>
+<text x="815" y="436" fill="#111">0.891</text>
+<text x="8" y="468" fill="#111" font-size="13"><title>efficientnetb4 / resize_75</title>efficientnetb4 / resize_75</text>
+<rect x="300" y="451" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="451" width="484.375" height="22" fill="#147d92"/>
+<text x="815" y="468" fill="#111">0.969</text>
+<text x="8" y="500" fill="#111" font-size="13"><title>efficientnetb4 / resize_50</title>efficientnetb4 / resize_50</text>
+<rect x="300" y="483" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="483" width="476.5625" height="22" fill="#147d92"/>
+<text x="815" y="500" fill="#111">0.953</text>
+<text x="8" y="532" fill="#111" font-size="13"><title>efficientnetb4 / resize_25</title>efficientnetb4 / resize_25</text>
+<rect x="300" y="515" width="500" height="22" fill="#eef2f5"/>
+<rect x="300" y="515" width="453.125" height="22" fill="#147d92"/>
+<text x="815" y="532" fill="#111">0.906</text>
+</svg>

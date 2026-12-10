@@ -58,3 +58,25 @@ revision/dirty status. It does not guarantee deterministic GPU kernels or enforc
 the truth of provenance fields; model adapters and investigator audits must do so.
 Conclusions are limited to the selected data, models and edits. Detection errors
 alone do not demonstrate that humans find the edited videos convincing.
+
+## First real pilot: December 10, 2026
+
+The operational pilot uses 24 approved FF++ c23 videos, balanced 12 real/12 fake.
+Six official test pairs are selected with seed 360; two pairs supply calibration
+(8 videos) and four supply evaluation (16 videos). All official train and val IDs
+are excluded. Each pair contributes two originals and two fakes, one Deepfakes
+and one Face2Face. The method-to-direction assignment alternates between pairs.
+Selection happens before scoring and is saved in data/pilot-plan/selection.json.
+
+Original extracted frames are first aligned to fixed 256-pixel face crops using
+the upstream DeepfakeBench procedure. JPEG and resize edits start independently
+from those crops; the model then resizes to its 256-pixel input. Thus resize scales
+refer to the aligned crop, not the source video's dimensions. Face detection runs
+once before edits. This pilot isolates classifier response to edits on aligned
+faces rather than measuring the full face-detection pipeline under degradation.
+
+The c23 baseline is already compressed; it is not an uncompressed control. The
+real experiment remains a pilot until dataset coverage, source identities and
+checkpoint history are audited at the intended study scale. Four evaluation
+groups yield coarse error rates and unstable bootstrap intervals. Do not use the
+pilot as the final result or tune test selection/thresholds after seeing scores.
