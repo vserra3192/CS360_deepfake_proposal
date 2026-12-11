@@ -1,0 +1,35 @@
+{
+  "planned_cohort_sha256": "7be541e2e3d6649d1e651939d3ad85f432bf5d0a09f6154fa020c2f33923f648",
+  "prepared_cohort_sha256": "9ff239e5e559d1cf0abd244a50abccb2a257075f143621dbb0f68324b24d0973",
+  "frames": 2300,
+  "videos": 230,
+  "alignment_excluded_videos": 6,
+  "visual_review_excluded_videos": 4,
+  "exclusions_sha256": "6be87c6f4da8a0f9232c365996fefed41116c37f076fca71aa28dfe91ea98365",
+  "manifest_sha256": "d9c3d2b111168447fba78ac00b0fb6eb81e04d0db03c961fb417daf40fd7fb8b",
+  "alignment_sha256": "81b4050c2d2dc65daa2f50f1af1ee6153b30194cf1c292692a514689e4701f7e",
+  "visual_review_sha256": "b8119e740047fd3ded6d43c84d00259efdc16175e39e6809edef98b04cb48122",
+  "structural_qc_sha256": "8752c7db839667a036f4ec27d9cc68b4307e41ebda6ad14df36c20a5c187232c",
+  "counts": {
+    "validation": {
+      "videos": 38,
+      "methods": {
+        "original": 20,
+        "Deepfakes": 8,
+        "Face2Face": 10
+      },
+      "source_groups": 10
+    },
+    "test": {
+      "videos": 192,
+      "methods": {
+        "original": 96,
+        "Deepfakes": 47,
+        "Face2Face": 49
+      },
+      "source_groups": 48
+    }
+  },
+  "evaluation_inference_performed": false,
+  "note": "Original selection preserved; no replacements. Visual exclusions decided before detector evaluation."
+}

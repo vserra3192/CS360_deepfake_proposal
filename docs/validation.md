@@ -104,5 +104,7 @@ Both detectors scored every one of the 380 baseline calibration crops. The saved
 760 predictions contain validation rows only, exactly once per detector/sample.
 The frozen artifact, score-file hash, software hashes and calibration fingerprint
 verified; independent brute-force threshold optimization reproduced all four values.
-One evaluation source group's visual eligibility remains pending; no evaluation
+The user approved exclusion of the ambiguous four-video evaluation source group.
+The final 230-video/2,300-crop manifest passed cohort-hash, ten-frame coverage and
+frozen calibration verification. All four thresholds remain unchanged; no evaluation
 detector scores were generated. See preparation-and-calibration.md for details.

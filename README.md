@@ -19,10 +19,11 @@ and resizing affect pretrained deepfake detection.
   and gitignored. This code repository contains source and permitted aggregate findings.
 
 The original fresh selection contains **200 evaluation + 40 calibration videos**.
-Extraction and crop inspection are complete: six alignment-failure exclusions leave
-**196 evaluation + 38 calibration videos**. Baseline calibration produced all four
+Extraction and crop inspection are complete: six alignment-failure exclusions and
+one approved four-video source-group exclusion leave a frozen final cohort of
+**192 evaluation + 38 calibration videos**. Baseline calibration produced all four
 numerical thresholds, independently verified, and **31 software tests passed**.
-One four-video evaluation group's eligibility is pending visual-review resolution;
+The final cohort and unchanged calibration thresholds have been verified;
 full evaluation has not run. See the [thresholds and exact remaining checklist](docs/preparation-and-calibration.md).
 
 See also the [selection protocol](docs/full-study-preparation.md),

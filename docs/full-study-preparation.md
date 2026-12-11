@@ -6,7 +6,7 @@ checks (446,602,987 bytes; all H.264). The aggregate audit found zero source ove
 or exact-file duplicates across calibration/evaluation or with the pilot.
 See [media audit](cohort-audit.json). Extraction, face alignment, visual review and numerical calibration are now complete.
 See [current preparation results and remaining decision](preparation-and-calibration.md)
-for exclusions, thresholds and the pending final evaluation eligibility lock.
+for exclusions, thresholds and the completed final evaluation eligibility lock.
 The scope stays c23 videos → ten frames/video → original aligned 256-pixel crops
 → independent JPEG/resize edits. See [presentation wording](presentation-notes.md).
 

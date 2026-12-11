@@ -13,8 +13,9 @@
    evaluation + 40-video calibration cohort frozen with original-source grouping.
    Available checkpoint provenance reviewed, but upstream test-based selection
    cannot be ruled out. See full-study-preparation.md and provenance-audit.md.
-   Crop preparation and baseline numerical calibration are complete. One visual
-   eligibility decision remains before the final prepared-cohort freeze. See
+   Crop preparation and baseline numerical calibration are complete. The approved visual
+   exclusion is applied; the final 192-video evaluation + 38-video calibration
+   cohort is frozen and verified. See
    preparation-and-calibration.md for the exact remaining checklist.
    Full evaluation inference has not run.
 6. **Write-up (pending):** interpret method coverage, failures, uncertainty and null

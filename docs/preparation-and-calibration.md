@@ -1,7 +1,8 @@
 # Crop preparation and calibration — December 10, 2026
 
-Extraction and numerical calibration are complete. **Final evaluation eligibility is
-pending one visual-review decision; full evaluation has not run.**
+Extraction, crop review, numerical calibration and final cohort freezing are complete.
+**The user approved exclusion of the ambiguous four-video source group. Full
+evaluation has not run.**
 
 ## Face crop inspection
 
@@ -11,12 +12,14 @@ six videos reproduced with serial alignment. The predeclared whole-video rule
 excluded those six videos, including their 54 otherwise alignable frames. No
 replacement frames or videos were selected.
 
-The resulting 234-video preparation has 2,340 RGB 256 × 256 crops:
+Before visual exclusions, alignment retained 234 videos and 2,340 crops. After the
+approved four-video source-group exclusion, the frozen cohort has **230 videos and
+2,300 RGB 256 × 256 crops**, ten per video:
 
 | Split | Real | Deepfakes | Face2Face | Videos | Source groups |
 |---|---:|---:|---:|---:|---:|
 | Calibration | 20 | 8 | 10 | 38 | 10 |
-| Evaluation, before pending visual decision | 98 | 48 | 50 | 196 | 49 |
+| Evaluation, final | 96 | 47 | 49 | 192 | 48 |
 
 All source-frame hashes matched, and there are no exact crop duplicates across
 splits (all 2,340 crop hashes are unique). Twelve parallel alignment outputs matched
@@ -32,11 +35,12 @@ and acknowledge preprocessing selection bias.
 
 One evaluation source group contains two prominent presenters. Largest-face
 selection switches between them, creating possible crop-label ambiguity for a
-fake-labeled video. The recommendation is to exclude the entire four-video source
-group before evaluation scoring, retaining 192 evaluation videos: 96 real,
-47 Deepfakes and 49 Face2Face, in 48 source groups. **This recommendation has not
-been applied; the user's eligibility choice is pending.** Keeping the group instead
-requires disclosing this ambiguity. Calibration contains none of this source group.
+fake-labeled video. At the user's explicit direction, the entire four-video source
+group was excluded before any evaluation scoring, retaining 192 evaluation videos:
+96 real, 47 Deepfakes and 49 Face2Face, in 48 source groups. No replacements were
+selected, and calibration contains none of this group. The original selection and
+pre-exclusion alignment manifest remain preserved; exclusion means removal from
+analysis, not deletion of source media.
 
 Local review evidence is in `data/fresh-qc/`, with alignment logs and manifests in
 `data/fresh-faces/`. Images, individual scores and detailed exclusions stay local.
@@ -69,39 +73,33 @@ The artifact SHA-256 is
 
 Calibration ran using `data/fresh-faces/calibration-config.json`, which commits to
 the 234 prepared videos while opening only validation images. The final experiment
-config still commits to the original selection until the pending review decision
-is resolved. Its current rejection of the smaller manifest is intentional.
-Changing only evaluation eligibility does not alter calibration inputs or thresholds;
-verify the artifact again against the final ready manifest before inference.
+config now enforces the 230-video prepared cohort using
+`data/fresh-faces/manifest.ready.csv` and
+`configs/full-study.preparation-lock.json`. The original 240-video selection lock
+is preserved. All four saved thresholds, calibration image/model fingerprint,
+software and score-file hashes, and ten-frame coverage verified again against the
+final manifest. No thresholds were changed or recalculated from evaluation data.
 
 ## Exactly what remains
 
-Before the full run:
-
-1. Resolve the four-video presenter-switching group: exclude the group as recommended,
-   or retain it with the label-ambiguity disclosure. Freeze the resulting ready manifest
-   and preparation commitment; preserve the original selection lock and exclusion log.
-2. Verify the existing frozen thresholds against that final manifest, commit the
-   final configuration, and launch from a clean checkout. No further calibration,
-   dataset downloading or face extraction is needed for this study.
-3. Retain the checkpoint-audit limitation in the study's claims: this is descriptive
-   paired robustness of fixed released weights. Upstream test-based checkpoint
-   selection cannot be ruled out. Certifying unseen-data generalization would require
-   separate checkpoint-history evidence or independently trained/selected weights;
-   it is not required for the stated descriptive experiment.
-
-To finish the research after that:
-
-4. Run both detectors across all eight conditions with the fixed thresholds.
-5. Verify completed scoring, failures and matched-video coverage. Review baseline
+1. Launch the full experiment from the clean committed configuration when ready.
+   No further eligibility decision, downloading, extraction or calibration is needed.
+   Both detectors will run across all eight conditions using the frozen thresholds.
+2. Verify completed scoring, failures and matched-video coverage. Review baseline
    and edited AUC, missed-fake rates, false-positive rates, paired changes and
    source-group bootstrap confidence intervals. Report any further exclusions and
    avoid presenting correlated frames as independent sample sizes.
-6. Prepare final tables/figures and write the methods, results, limitations and
-   conclusion. Describe the actual scope: edits to aligned 256px face crops from
-   c23 videos, not whole-video recompression or finding faces in degraded footage.
-7. Have Victor and Anwit review the interpretation and presentation; publish code
+3. Prepare final tables/figures and write the methods, results, limitations and
+   conclusion. Describe edits to aligned 256px face crops from c23 videos, not
+   whole-video recompression or finding faces in degraded footage.
+4. Have Victor and Anwit review the interpretation and presentation; publish code
    and permitted aggregate results while keeping dataset media and weights local.
+
+Retain the checkpoint-audit limitation: this is descriptive paired robustness of
+fixed released weights. Upstream test-based checkpoint selection cannot be ruled
+out. Certifying unseen-data generalization would require separate checkpoint-history
+evidence or independently trained/selected weights; it is not required for the
+stated descriptive experiment.
 
 ## Reproduction and launch
 
@@ -113,10 +111,11 @@ processes; its nonzero exit on six exclusions deliberately requires review:
 .venv/bin/python scripts/inspect_fresh_crops.py --output data/fresh-qc
 ```
 
-Do not rerun these over existing directories. After the pending eligibility choice,
-freeze once using `scripts/freeze_prepared_cohort.py`: use
-`--exclude-source-group <group-from-local-visual-review.json>` only if the recommended exclusion is chosen,
-or omit the flag for the documented retention choice. Then:
+Do not rerun preparation or freezing over existing directories. The freeze helper
+has already been run with `--exclude-source-group` set to the group recorded in
+local `data/fresh-qc/visual-review.json`. It preserves the original manifest and
+writes a separate final ready manifest. To recheck readiness and, when requested,
+launch evaluation:
 
 ```bash
 .venv/bin/python scripts/verify_calibration.py

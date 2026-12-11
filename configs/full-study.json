@@ -46,7 +46,8 @@
     }
   ],
   "threshold_policy": "midpoint-v2",
-  "cohort_commitment": "7be541e2e3d6649d1e651939d3ad85f432bf5d0a09f6154fa020c2f33923f648",
+  "cohort_commitment": "9ff239e5e559d1cf0abd244a50abccb2a257075f143621dbb0f68324b24d0973",
   "frozen_thresholds": "runs/full-calibration/thresholds.frozen.json",
-  "expected_frames_per_video": 10
+  "expected_frames_per_video": 10,
+  "planned_cohort_commitment": "7be541e2e3d6649d1e651939d3ad85f432bf5d0a09f6154fa020c2f33923f648"
 }
