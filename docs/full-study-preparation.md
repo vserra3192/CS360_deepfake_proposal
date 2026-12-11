@@ -1,5 +1,9 @@
 # Full-study preparation — December 10, 2026
 
+**December 11 update:** the full experiment completed and passed validation. See
+[results and validation](full-study-results.md). The preparation notes below record
+the state before that run.
+
 The selection and analysis policy are frozen before fresh evaluation inference.
 All 240 selected videos are downloaded and pass full video decoding and hash
 checks (446,602,987 bytes; all H.264). The aggregate audit found zero source overlap

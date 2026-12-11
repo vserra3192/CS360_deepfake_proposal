@@ -17,7 +17,7 @@
    exclusion is applied; the final 192-video evaluation + 38-video calibration
    cohort is frozen and verified. See
    preparation-and-calibration.md for the exact remaining checklist.
-   Full evaluation inference has not run.
+   Full evaluation is complete and validated; see full-study-results.md.
 6. **Write-up (pending):** interpret method coverage, failures, uncertainty and null
    findings. Share only code and permitted aggregate outputs in the shared repository.
 

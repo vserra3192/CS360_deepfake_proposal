@@ -108,3 +108,11 @@ The user approved exclusion of the ambiguous four-video evaluation source group.
 The final 230-video/2,300-crop manifest passed cohort-hash, ten-frame coverage and
 frozen calibration verification. All four thresholds remain unchanged; no evaluation
 detector scores were generated. See preparation-and-calibration.md for details.
+
+## Full-study run verification — December 11, 2026
+
+The user completed `runs/full-study-001`. The [validation audit](full-study-validation.json)
+and [results](full-study-results.md) confirm complete scoring, unchanged frozen inputs
+and thresholds, zero failures, exact independent point-metric agreement, and byte-for-byte
+reproduction of analysis outputs including bootstrap intervals. Historical statements
+above saying full inference had not run describe the December 10 preparation state.

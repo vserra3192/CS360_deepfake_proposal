@@ -23,8 +23,9 @@ Extraction and crop inspection are complete: six alignment-failure exclusions an
 one approved four-video source-group exclusion leave a frozen final cohort of
 **192 evaluation + 38 calibration videos**. Baseline calibration produced all four
 numerical thresholds, independently verified, and **31 software tests passed**.
-The final cohort and unchanged calibration thresholds have been verified;
-full evaluation has not run. See the [thresholds and exact remaining checklist](docs/preparation-and-calibration.md).
+The full experiment has now completed and passed validation: **36,800 predictions,
+zero inference failures, and exactly reproduced metrics and bootstrap intervals**.
+See [full-study results and validation](docs/full-study-results.md). See the [thresholds and exact remaining checklist](docs/preparation-and-calibration.md).
 
 See also the [selection protocol](docs/full-study-preparation.md),
 [provenance audit](docs/provenance-audit.md), and
@@ -32,7 +33,7 @@ See also the [selection protocol](docs/full-study-preparation.md),
 could not certify independence from upstream test-based model selection; do not
 call this an independently unseen benchmark.
 
-See [pilot results](docs/pilot-results.md) for the latest completed run and limitations,
+See [pilot results](docs/pilot-results.md) for the earlier exploratory run and limitations,
 [model details](docs/models.md) for provenance, and [validation](docs/validation.md)
 for what has actually been tested.
 

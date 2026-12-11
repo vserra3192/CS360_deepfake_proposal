@@ -1,0 +1,62 @@
+{
+  "run": "full-study-001",
+  "validated_date": "2026-12-11",
+  "run_commit": "df6e97d350e8c0bb3ddb5e4ab6ba0c0e3e0ac199",
+  "clean_run_commit": true,
+  "frames": 2300,
+  "calibration_videos": 38,
+  "evaluation_videos": 192,
+  "evaluation_real": 96,
+  "evaluation_fake": 96,
+  "evaluation_source_groups": 48,
+  "expected_scores": 36800,
+  "successful_scores": 36800,
+  "inference_failures": 0,
+  "additional_video_exclusions": 0,
+  "summary_rows": 32,
+  "video_condition_rows": 3072,
+  "baseline_calibration_max_abs_difference": 0.0,
+  "independent_metric_max_abs_difference": 0,
+  "analysis_outputs_reproduced_exactly": [
+    "thresholds.json",
+    "summary.csv",
+    "video_scores.csv",
+    "excluded_videos.csv",
+    "report.html",
+    "auc.svg"
+  ],
+  "bootstrap_iterations": 1000,
+  "input_hashes_verified": 2300,
+  "code_files_verified": 23,
+  "checkpoint_hashes_verified": 2,
+  "frozen_thresholds": {
+    "xception": {
+      "frame": 0.9448642134666443,
+      "video": 0.7414323411881925
+    },
+    "efficientnetb4": {
+      "frame": 0.9334405660629272,
+      "video": 0.9004228681325912
+    }
+  },
+  "artifact_sha256": {
+    "summary.csv": "33acde79ad93f1e505a8db77b569bbb174861eb1fb388704645bb49c3de9a279",
+    "thresholds.frozen.json": "fa3e00519709d179e9888584437d92a03ac017410f1856bf9823a6d1ad8a00ae",
+    "manifest.resolved.csv": "d9c3d2b111168447fba78ac00b0fb6eb81e04d0db03c961fb417daf40fd7fb8b",
+    "failures.csv": "950fb4fce24b8ba9cdd16061b06a008f15ef030b0bbee4da10c219e5e0fcafe2",
+    "provenance.json": "45f5db8aedd6af0ab8adfe4be940d25096f6f67d4de45ad49272b31a1b260079",
+    "config.json": "5d0539c84bc86d9931338abd3b9cca8e216117b8a30688269e7348dbaa02def6",
+    "excluded_videos.csv": "0bb3f1cede0e0b65a00818545df8aef8c0a9395ddf6b265b44db6e69e25c449c",
+    "thresholds.json": "6772807dd39d140bc22ca6d82b72d9428bc20eb3b51a9b14d1aa565ef7901a67",
+    "scores.csv": "048aac716b7bb43366f3848b9aef5f9ca6587e50c39ee163002ae5eeee965f1c",
+    "auc.svg": "189c30fd6086fea618801d15e4e54fff888b3802a1fae465c73f2203d7941f8b",
+    "report.html": "0df064d7b9e9c8c209053e6c7094752e2119d5fa31f70e704f15c5584ecfcd8d",
+    "video_scores.csv": "26bed2a69b4cb68f92697073e3b52f69301f2e842762ec6660fcfd965e4de1a8"
+  },
+  "limitations": [
+    "Validates saved run and deterministic analysis; does not repeat model inference.",
+    "Upstream test-based checkpoint selection cannot be ruled out.",
+    "Scope: edits on aligned 256px face crops from c23 videos."
+  ],
+  "recorded_package_versions_verified": 8
+}

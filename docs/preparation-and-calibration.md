@@ -1,5 +1,9 @@
 # Crop preparation and calibration — December 10, 2026
 
+**December 11 update:** the full experiment completed and passed validation. See
+[results and validation](full-study-results.md). The preparation notes below record
+the state before that run.
+
 Extraction, crop review, numerical calibration and final cohort freezing are complete.
 **The user approved exclusion of the ambiguous four-video source group. Full
 evaluation has not run.**
