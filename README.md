@@ -18,12 +18,15 @@ and resizing affect pretrained deepfake detection.
 - Data, checkpoints, approval scripts and individual prediction logs remain local
   and gitignored. This code repository contains source and permitted aggregate findings.
 
-The fresh study now has a frozen selection of **200 evaluation videos + 40 separate
-calibration videos**, excluding pilot and shared original sources. Threshold
-selection uses a tested midpoint rule and a calibration-only command. All 240
-videos passed decoding/hash checks; **31 software tests passed**. See
-[full-study preparation](docs/full-study-preparation.md), the
-[provenance audit](docs/provenance-audit.md), and saved
+The original fresh selection contains **200 evaluation + 40 calibration videos**.
+Extraction and crop inspection are complete: six alignment-failure exclusions leave
+**196 evaluation + 38 calibration videos**. Baseline calibration produced all four
+numerical thresholds, independently verified, and **31 software tests passed**.
+One four-video evaluation group's eligibility is pending visual-review resolution;
+full evaluation has not run. See the [thresholds and exact remaining checklist](docs/preparation-and-calibration.md).
+
+See also the [selection protocol](docs/full-study-preparation.md),
+[provenance audit](docs/provenance-audit.md), and
 [presentation scope wording](docs/presentation-notes.md). The checkpoint audit
 could not certify independence from upstream test-based model selection; do not
 call this an independently unseen benchmark.

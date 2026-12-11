@@ -1,0 +1,77 @@
+{
+  "policy": "midpoint-v2",
+  "calibration_frames": 380,
+  "calibration_videos": 38,
+  "baseline_predictions": 760,
+  "calibration_fingerprint": "8f144f85a50c592c8977ef5feb033bde5ff9c2bc65eec72627c7e4815d1b7418",
+  "frozen_artifact_sha256": "fa3e00519709d179e9888584437d92a03ac017410f1856bf9823a6d1ad8a00ae",
+  "baseline_scores_sha256": "af72419b37f76db2f4f34478ac317e2e027dee89a56c7b72722208d3493203d7",
+  "software_sha256": {
+    "calibration": "419be950947d3f6de89be6be3d705a38971d0d525ec3b07e970472bdc163d875",
+    "metrics": "77931d1debf8c9412c3bb5a7b22466438def6fe6e9c098810505f50c2e96a738",
+    "detectors": "0add3c15b8c3eb38f874473f457e040599c49f17e0ef9cf49458edf2060472a2",
+    "pretrained": "ec299a63d883abfcb5905b3f0df0f3837b2391667b738ba3ecfe4ffd7b469314"
+  },
+  "thresholds": {
+    "xception": {
+      "frame": 0.9448642134666443,
+      "video": 0.7414323411881925
+    },
+    "efficientnetb4": {
+      "frame": 0.9334405660629272,
+      "video": 0.9004228681325912
+    }
+  },
+  "independent_brute_force_agreement": true,
+  "results": {
+    "xception": {
+      "frame": {
+        "threshold": 0.9448642134666443,
+        "calibration_fit_metrics": {
+          "n": 380,
+          "n_real": 200,
+          "n_fake": 180,
+          "auc": 0.9724444444444444,
+          "missed_fake_rate": 0.12222222222222222,
+          "false_positive_rate": 0.055
+        }
+      },
+      "video": {
+        "threshold": 0.7414323411881925,
+        "calibration_fit_metrics": {
+          "n": 38,
+          "n_real": 20,
+          "n_fake": 18,
+          "auc": 0.9916666666666667,
+          "missed_fake_rate": 0.0,
+          "false_positive_rate": 0.1
+        }
+      }
+    },
+    "efficientnetb4": {
+      "frame": {
+        "threshold": 0.9334405660629272,
+        "calibration_fit_metrics": {
+          "n": 380,
+          "n_real": 200,
+          "n_fake": 180,
+          "auc": 0.9473055555555555,
+          "missed_fake_rate": 0.17222222222222222,
+          "false_positive_rate": 0.08
+        }
+      },
+      "video": {
+        "threshold": 0.9004228681325912,
+        "calibration_fit_metrics": {
+          "n": 38,
+          "n_real": 20,
+          "n_fake": 18,
+          "auc": 0.975,
+          "missed_fake_rate": 0.16666666666666666,
+          "false_positive_rate": 0.0
+        }
+      }
+    }
+  },
+  "note": "Fit-set metrics only, not held-out performance. No evaluation inference performed."
+}

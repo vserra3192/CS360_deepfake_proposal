@@ -91,5 +91,18 @@ hashes matched. See [aggregate audit](cohort-audit.json). This verifies assets a
 pipeline behavior; it does not resolve the upstream model-selection history
 identified in [provenance-audit.md](provenance-audit.md).
 
-No detector inference has been run on the fresh evaluation cohort. New numerical
-thresholds remain to be obtained from baseline calibration after frame preparation.
+No detector inference has been run on the fresh evaluation cohort. Baseline calibration is now complete; see the [calibration record](preparation-and-calibration.md).
+
+## Crop and numerical calibration verification — December 10, 2026
+
+All 31 tests passed again after crop preparation. All 2,400 requested frames were
+extracted; six independently reproduced alignment failures led to six whole-video
+exclusions. Twelve parallel crops matched serial upstream alignment exactly. All
+2,340 retained crops passed size/mode/hash checks and were reviewed on contact sheets.
+
+Both detectors scored every one of the 380 baseline calibration crops. The saved
+760 predictions contain validation rows only, exactly once per detector/sample.
+The frozen artifact, score-file hash, software hashes and calibration fingerprint
+verified; independent brute-force threshold optimization reproduced all four values.
+One evaluation source group's visual eligibility remains pending; no evaluation
+detector scores were generated. See preparation-and-calibration.md for details.

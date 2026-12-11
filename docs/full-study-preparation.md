@@ -4,8 +4,9 @@ The selection and analysis policy are frozen before fresh evaluation inference.
 All 240 selected videos are downloaded and pass full video decoding and hash
 checks (446,602,987 bytes; all H.264). The aggregate audit found zero source overlap
 or exact-file duplicates across calibration/evaluation or with the pilot.
-See [media audit](cohort-audit.json). Frame extraction, face alignment and numerical
-calibration have not yet been run on this cohort.
+See [media audit](cohort-audit.json). Extraction, face alignment, visual review and numerical calibration are now complete.
+See [current preparation results and remaining decision](preparation-and-calibration.md)
+for exclusions, thresholds and the pending final evaluation eligibility lock.
 The scope stays c23 videos → ten frames/video → original aligned 256-pixel crops
 → independent JPEG/resize edits. See [presentation wording](presentation-notes.md).
 
@@ -24,8 +25,7 @@ across conditions. Tests cover ties, imbalanced classes, extreme/invalid scores,
 adjacent floating-point scores, and immunity to changed evaluation/edited
 calibration scores. Old pilot reanalysis retains its original `observed-v1` rule.
 
-**The rule is finalized; new numerical thresholds still require baseline scoring
-of the fresh calibration cohort.** Never copy the pilot's numerical thresholds or
+**The rule and numerical thresholds are finalized; see the [calibration audit](calibration-audit.json).** Never copy the pilot's numerical thresholds or
 choose a rule based on the fresh evaluation performance. The calibration-only command reads baseline validation images only. The full-study
 runner requires its frozen artifact and verifies hashes of calibration images,
 metadata and model settings before evaluation inference; it never recalibrates.
@@ -69,7 +69,7 @@ hash must match the lock; generating the default pilot selection is sufficient.
 Do not infer restricted data access from GitHub access: each collaborator must
 follow the dataset access terms.
 
-## Before full evaluation
+## Original preparation sequence (current status above)
 
 1. Finish extraction/alignment coverage checks. Inspect
    face crops and report exclusions; do not silently replace hard examples.
@@ -99,7 +99,7 @@ After extraction and alignment have passed coverage and visual checks:
 deepfake-lab calibrate --manifest data/fresh-faces/manifest.csv \
   --config configs/full-study.json --output runs/full-calibration
 # Only after reviewing calibration completeness and the provenance limitation:
-deepfake-lab run --manifest data/fresh-faces/manifest.csv \
+deepfake-lab run --manifest data/fresh-faces/manifest.ready.csv \
   --config configs/full-study.json --output runs/full-study-001
 ```
 
