@@ -25,7 +25,8 @@ one approved four-video source-group exclusion leave a frozen final cohort of
 numerical thresholds, independently verified, and **31 software tests passed**.
 The full experiment has now completed and passed validation: **36,800 predictions,
 zero inference failures, and exactly reproduced metrics and bootstrap intervals**.
-See [full-study results and validation](docs/full-study-results.md). See the [thresholds and exact remaining checklist](docs/preparation-and-calibration.md).
+See [full-study results and validation](docs/full-study-results.md).
+[Simple figures and editable tables](docs/figures/README.md) are available for the report and presentation. See the [thresholds and exact remaining checklist](docs/preparation-and-calibration.md).
 
 See also the [selection protocol](docs/full-study-preparation.md),
 [provenance audit](docs/provenance-audit.md), and

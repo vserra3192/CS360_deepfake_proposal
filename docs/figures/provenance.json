@@ -1,0 +1,9 @@
+{
+  "run": "full-study-001",
+  "source_summary_sha256": "33acde79ad93f1e505a8db77b569bbb174861eb1fb388704645bb49c3de9a279",
+  "level": "video",
+  "rows": 16,
+  "matplotlib": "3.11.2",
+  "numpy": "2.3.5",
+  "scope": "Aggregate exports only; original run untouched"
+}

@@ -35,6 +35,8 @@ it is not a second independent implementation of the bootstrap procedure.
 
 ## Video-level results
 
+[Download simple figures and tables](figures/README.md) as PNG/PDF, with editable Markdown tables.
+
 Missed fakes are counts out of **96 fake videos**. False positives, also recorded
 below, are real videos labeled fake out of **96 real videos**. These use the frozen
 mean-video thresholds: Xception 0.7414323411881925; B4 0.9004228681325912.
